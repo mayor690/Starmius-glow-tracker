@@ -4,11 +4,13 @@ import { useRouter } from "next/navigation";
 import { backend } from "@/lib/backend";
 import { enterDemo, isDemo } from "@/lib/demo";
 import { Icon, type IconName } from "@/components/ui";
+import { StoreCard } from "@/components/Shop";
 
 const FEATURES: { icon: IconName; title: string; body: string }[] = [
   { icon: "list", title: "Routines that stick", body: "Build morning and evening steps from your own shelf and tick them off in one tap." },
   { icon: "flame", title: "Streaks and milestones", body: "A gentle streak, a 5 week calendar and small wins that keep the habit going." },
   { icon: "chart", title: "See what works", body: "A 10 second skin check-in reveals which products go with your best skin days." },
+  { icon: "bag", title: "Shop without leaving", body: "Restock expiring products and discover the Starmius skincare collection, paid by card, bank transfer, USDC or USDT." },
   { icon: "lock", title: "Private by design", body: "Your data lives behind row-level security in Postgres. Only you can read it." },
 ];
 
@@ -76,6 +78,8 @@ export default function AuthPage() {
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-blush/70 text-rose"><Icon name={f.icon} /></span>
           <div><h3 className="font-medium">{f.title}</h3><p className="text-sm text-clay text-pretty">{f.body}</p></div>
         </li>))}</ul>
+
+      <div className="rise mt-8"><StoreCard eyebrow="Starmius Skincare" title="Not tracking yet? Start with the products." body="Browse the Starmius collection. Delivery across Nigeria, with every order tracked from payment to your door." cta="Visit the store" source="landing" /></div>
 
       <footer className="mt-10 text-center text-xs text-clay">Built on AWS Amplify Gen 3 · Skincare guidance here is general, not medical advice.</footer>
     </div>

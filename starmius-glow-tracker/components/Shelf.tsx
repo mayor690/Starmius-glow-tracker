@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { backend, CATEGORIES, type Category, type Product } from "@/lib/backend";
 import { expiry } from "@/lib/insights";
+import { storeHref } from "@/lib/store";
 import type { Glow } from "@/lib/useGlow";
 import { ConfirmSheet, Empty, Icon, Sheet } from "@/components/ui";
 
@@ -31,13 +32,15 @@ export default function Shelf({ g }: { g: Glow }) {
           <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c} className={`chip shrink-0 py-2 ${cat === c ? "bg-ink text-white" : "bg-white/70"}`}>{c}</button>))}</div>
       </div>)}
 
-      {!products.length ? <Empty title="Nothing here yet" body="Start with the one product you reach for every day." action={<button className="btn" onClick={() => setEditing("new")}><Icon name="plus" className="h-4 w-4" />Add your first product</button>} /> :
+      {!products.length ? <Empty title="Nothing here yet" body="Start with the one product you reach for every day." action={<div className="space-y-2"><button className="btn w-full" onClick={() => setEditing("new")}><Icon name="plus" className="h-4 w-4" />Add your first product</button>
+        <a className="btn-ghost w-full" href={storeHref("shelf-empty")} target="_blank" rel="noopener noreferrer"><Icon name="bag" className="h-4 w-4" />Browse the Starmius collection</a></div>} /> :
         !shown.length ? <p className="py-10 text-center text-clay">No products match.</p> :
         <ul className="space-y-2">{shown.map((p, i) => { const e = expiry(p), lu = lastUsed.get(p.id); return (
           <li key={p.id} className="card rise flex items-start gap-3 py-4" style={{ "--i": Math.min(i, 8) } as React.CSSProperties}>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2"><span className={`chip min-h-0 ${TINT[p.category]}`}>{p.category}</span>
-                {e && e.tone !== "ok" && <span className={`chip min-h-0 ${e.tone === "gone" ? "bg-rose text-white" : "bg-amber-100"}`}><Icon name="alert" className="h-3 w-3" />{e.label}</span>}</div>
+                {e && e.tone !== "ok" && <span className={`chip min-h-0 ${e.tone === "gone" ? "bg-rose text-white" : "bg-amber-100"}`}><Icon name="alert" className="h-3 w-3" />{e.label}</span>}
+                {e && e.tone !== "ok" && <a className="chip min-h-0 bg-ink text-cream" href={storeHref("shelf-restock")} target="_blank" rel="noopener noreferrer"><Icon name="bag" className="h-3 w-3" />Restock</a>}</div>
               <p className="mt-2 font-medium">{p.name}</p>
               {p.brand && <p className="text-sm text-clay">{p.brand}</p>}
               {p.notes && <p className="mt-1 text-sm text-pretty">{p.notes}</p>}

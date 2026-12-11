@@ -4,8 +4,9 @@ import { backend, dayKey, daysAgo, streak, today, type Slot } from "@/lib/backen
 import { currentSlot, expiry, greeting, routineTips, SKIN_LABELS, SKIN_TAGS } from "@/lib/insights";
 import type { Glow } from "@/lib/useGlow";
 import { Burst, Empty, Icon, Ring } from "@/components/ui";
+import { StoreCard } from "@/components/Shop";
 
-export type Tab = "today" | "shelf" | "routine" | "insights";
+export type Tab = "today" | "shelf" | "routine" | "insights" | "shop";
 
 export default function Today({ g, go }: { g: Glow; go: (t: Tab) => void }) {
   const { products, routine, byId, usedToday, days, logs, toggleUse, markAll } = g;
@@ -33,6 +34,12 @@ export default function Today({ g, go }: { g: Glow; go: (t: Tab) => void }) {
   const last14 = Array.from({ length: 14 }, (_, i) => daysAgo(13 - i));
   const tips = routineTips(products, routine);
   const expiring = products.filter((p) => { const e = expiry(p); return e && e.tone !== "ok"; });
+
+  const promo = expiring.length
+    ? { eyebrow: "Running low?", title: `Restock ${expiring[0].name}`, body: "Pick up your favourites from the Starmius collection. Pay by card, bank transfer, USDC or USDT.", source: "today-restock", cta: "Restock now" }
+    : complete
+      ? { eyebrow: "Day complete", title: "Glowing. Treat your shelf.", body: "You showed up today. Browse the Starmius skincare collection for your next favourite.", source: "today-complete", cta: "Browse the collection" }
+      : { eyebrow: "New at Starmius", title: "Skin that feels soft, looks luminous", body: "A small, considered range with delivery across Nigeria and order tracking from payment to your door.", source: "today-default", cta: "Shop the collection" };
 
   return (
     <div className="space-y-4">
@@ -89,6 +96,8 @@ export default function Today({ g, go }: { g: Glow; go: (t: Tab) => void }) {
           {tips.length > 0 && <button className="text-sm text-clay underline" onClick={() => go("routine")}>Review routine</button>}
         </section>
       )}
+
+      <div className="rise" style={{ "--i": 5 } as React.CSSProperties}><StoreCard {...promo} compact /></div>
     </div>
   );
 }

@@ -7,10 +7,12 @@ import Today, { type Tab } from "@/components/Today";
 import Shelf from "@/components/Shelf";
 import Routine from "@/components/Routine";
 import Insights from "@/components/Insights";
+import Shop from "@/components/Shop";
 
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: "today", label: "Today", icon: "today" }, { id: "shelf", label: "Shelf", icon: "shelf" },
   { id: "routine", label: "Routine", icon: "list" }, { id: "insights", label: "Insights", icon: "chart" },
+  { id: "shop", label: "Shop", icon: "bag" },
 ];
 
 export default function DashboardPage() {
@@ -54,14 +56,15 @@ function Dashboard() {
         {tab === "shelf" && <Shelf g={g} />}
         {tab === "routine" && <Routine g={g} go={go} />}
         {tab === "insights" && <Insights g={g} go={go} />}
+        {tab === "shop" && <Shop g={g} />}
       </div>
 
       <nav aria-label="Sections" className="fixed inset-x-0 bottom-3 z-30 mx-auto w-full max-w-md px-4">
-        <ul className="grid grid-cols-4 rounded-full border border-white/70 bg-white/85 p-1.5 shadow-[0_10px_40px_-10px_rgba(138,90,79,.45)] backdrop-blur-md">
+        <ul className="grid grid-cols-5 rounded-full border border-white/70 bg-white/85 p-1.5 shadow-[0_10px_40px_-10px_rgba(138,90,79,.45)] backdrop-blur-md">
           {TABS.map((t) => (
             <li key={t.id}>
               <button onClick={() => go(t.id)} aria-current={tab === t.id ? "page" : undefined}
-                className={`flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-full text-[11px] transition ${tab === t.id ? "bg-rose text-white shadow" : "text-clay hover:bg-blush/50"}`}>
+                className={`flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-full text-[10.5px] transition ${tab === t.id ? "bg-rose text-white shadow" : "text-clay hover:bg-blush/50"}`}>
                 <Icon name={t.icon} className="h-5 w-5" />{t.label}
               </button>
             </li>
