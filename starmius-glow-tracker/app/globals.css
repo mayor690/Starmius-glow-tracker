@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@theme {
+  --color-cream: #fbf6f1; --color-blush: #f3d9d2; --color-rose: #c97b6d;
+  --color-clay: #8a5a4f; --color-ink: #3b2a26; --color-sage: #a8b8a0;
+  --font-display: "Fraunces", Georgia, serif; --font-sans: "DM Sans", system-ui, sans-serif;
+}
+body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); }
+.card { @apply rounded-3xl bg-white/80 p-5 shadow-[0_8px_30px_-12px_rgba(138,90,79,.25)]; }
+.input { @apply w-full rounded-2xl border border-blush bg-white px-4 py-3 outline-none focus:border-rose; }
+.btn { @apply rounded-full bg-rose px-5 py-3 font-medium text-white transition active:scale-95 disabled:opacity-50; }
+.chip { @apply rounded-full px-3 py-1 text-xs capitalize; }

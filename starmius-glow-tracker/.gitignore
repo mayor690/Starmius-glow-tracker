@@ -1,0 +1,9 @@
+node_modules
+.next
+.amplify
+amplify.local.json
+.secrets/
+next-env.d.ts
+*.tsbuildinfo
+
+/amplify.local.json
