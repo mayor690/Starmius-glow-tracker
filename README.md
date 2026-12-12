@@ -22,16 +22,17 @@ Category: `#daily-life-enhancement`
 2. [What it does](#what-it-does)
 3. [Shop the Starmius collection](#shop-the-starmius-collection)
 4. [How it fits together](#how-it-fits-together)
-5. [Data model and security](#data-model-and-security)
-6. [Repository layout](#repository-layout)
-7. [Getting started](#getting-started)
-8. [Configuration](#configuration)
-9. [Deploying](#deploying)
-10. [Cost to run](#cost-to-run)
-11. [Accessibility and quality](#accessibility-and-quality)
-12. [Hackathon submission checklist](#hackathon-submission-checklist)
-13. [Roadmap](#roadmap)
-14. [Disclaimer](#disclaimer)
+5. [Sharing, icons and install](#sharing-icons-and-install)
+6. [Data model and security](#data-model-and-security)
+7. [Repository layout](#repository-layout)
+8. [Getting started](#getting-started)
+9. [Configuration](#configuration)
+10. [Deploying](#deploying)
+11. [Cost to run](#cost-to-run)
+12. [Accessibility and quality](#accessibility-and-quality)
+13. [Hackathon submission checklist](#hackathon-submission-checklist)
+14. [Roadmap](#roadmap)
+15. [Disclaimer](#disclaimer)
 
 ---
 
@@ -71,6 +72,12 @@ Starmius is built for the person with a shelf of 6 to 12 products who wants to b
 - Milestones: 3, 7, 14 and 30 day streaks, full routine, skin journal and more
 - Export everything as CSV
 
+### Install as an app (PWA)
+- Installable on **Android** (native install prompt, plus a three step fallback) and **iPhone / iPad** (a four step Add to Home Screen guide)
+- A dismissible banner on phones, an "Add to your home screen" link on the landing page, and a bottom-sheet guide with an iPhone / Android switcher
+- Opens full screen with its own icon, a themed status bar and safe-area spacing
+- A service worker caches static assets and shows a friendly offline page. Your data is never cached: every data and auth request goes straight to the network
+
 ### Shop
 - A dedicated tab for the Starmius store, a restock list built from your own shelf, and how ordering works
 - See [Shop the Starmius collection](#shop-the-starmius-collection)
@@ -108,6 +115,29 @@ flowchart LR
 - **Optimistic UI:** taps update local state immediately, then the server answer is reconciled with a reload.
 - **Demo mode:** a small in-browser stand-in for the backend, with the same query calls, lets judges and first-time visitors try the app with no account. Real accounts never use it.
 
+## Sharing, icons and install
+
+**Link previews.** Every share of the landing page gets a branded 1200x630 card on Facebook, LinkedIn, WhatsApp, Telegram, Slack, Discord, iMessage and Twitter/X. The image is generated at build time from `app/opengraph-image.tsx` and reused for Twitter/X in `app/twitter-image.tsx`. Open Graph and Twitter Card tags, a canonical URL, `robots.txt` and a sitemap are set up in `app/layout.tsx`. The private dashboard is marked `noindex`.
+
+Test a link before you post it: [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/), [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) or the Twitter/X card preview in the post composer. Social platforms cache previews, so use these tools to refresh after a change.
+
+**Icons.** One premium mark (a rose gradient tile with a cream four-point star) drives every size:
+
+| File | Used for |
+| --- | --- |
+| `app/favicon.ico` (16, 32, 48px) and `app/icon.svg` | Browser tab and bookmarks |
+| `app/apple-icon.png` (180px, full bleed) | iPhone and iPad home screen |
+| `public/icons/icon-192.png`, `icon-512.png` | Android home screen and install prompt |
+| `public/icons/icon-maskable-512.png` | Android adaptive icons (safe-zone padded) |
+
+The sources are `public/icons/icon.svg` and `icon-maskable.svg`. To change the design, edit them and run `node scripts/generate-icons.mjs` from `starmius-glow-tracker/`.
+
+**Install on a phone.**
+- **iPhone / iPad (Safari):** tap Share, choose Add to Home Screen, tap Add.
+- **Android (Chrome):** tap Install on the in-app banner, or open the browser menu and choose Install app.
+
+The manifest is served at `/manifest.webmanifest`, and the service worker at `/sw.js` is registered in production builds only.
+
 ## Data model and security
 
 | Table | Purpose | Notable constraints |
@@ -139,24 +169,34 @@ Migrations (applied in order on `local run` and on deploy):
 └── starmius-glow-tracker/          The app (run all commands from here)
     ├── amplify.jsonc               Backend and deploy configuration
     ├── migrations/                 SQL schema and RLS policies
+    ├── public/                     sw.js (service worker) and icons/
+    ├── scripts/generate-icons.mjs  Rebuilds every raster icon from the SVG sources
     ├── app/
     │   ├── page.tsx                Landing, sign in and sign up, demo entry
     │   ├── dashboard/page.tsx      Dashboard shell and bottom navigation
-    │   ├── layout.tsx              Fonts, metadata
+    │   ├── layout.tsx              Fonts, Open Graph / Twitter metadata, PWA tags
+    │   ├── opengraph-image.tsx     Share card (also used for Twitter/X)
+    │   ├── manifest.ts             Web app manifest
+    │   ├── offline/page.tsx        Offline fallback page
+    │   ├── robots.ts, sitemap.ts   Crawler files
     │   ├── globals.css             Design tokens, components, motion
-    │   └── icon.svg                App icon
+    │   └── favicon.ico, icon.svg, apple-icon.png
     ├── components/
     │   ├── Today.tsx               Progress ring, routines, skin check-in, tips
     │   ├── Shelf.tsx               Products, search, edit, expiry
     │   ├── Routine.tsx             Routine builder and routine check
     │   ├── Insights.tsx            Stats, heatmap, trend, correlations, milestones
     │   ├── Shop.tsx                Store promo card and the Shop tab
+    │   ├── InstallGuide.tsx        Add to Home Screen banner and guide (iOS and Android)
+    │   ├── PwaRegister.tsx         Service worker registration
     │   └── ui.tsx                  Icons, toasts, sheets, rings, skeletons
     └── lib/
         ├── backend.ts              Amplify client, types, date helpers
         ├── useGlow.ts              Data loading and optimistic updates
         ├── insights.ts             Streaks, correlations, tips, milestones, CSV
         ├── store.ts                Store URL, tracked links, perks
+        ├── site.ts                 Public site URL and share copy
+        ├── pwa.ts                  Install detection and native install prompt
         └── demo.ts                 In-browser demo backend
 ```
 
@@ -195,6 +235,12 @@ Both variables are set by `aws amplifygen3 local run` and by every Amplify deplo
 | `AMPLIFY_BACKEND_URL` | Base URL of the Amplify backend |
 | `AMPLIFY_BACKEND_PUBLISHABLE_KEY` | Publishable key. It only grants the `anon` role, and RLS still applies |
 
+Optional:
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public origin used for absolute share-image, canonical and sitemap URLs. Defaults to `https://starmius-glow-tracker.amplify.app`. Set it if you use a custom domain |
+
 No secrets are committed. `.env*`, `.secrets/` and `amplify.local.json` are git-ignored.
 
 ## Deploying
@@ -218,6 +264,7 @@ Everything fits the Amplify free **Basic** plan: one Next.js app, one managed Po
 - Tap targets of 44px or more on primary actions
 - Honors `prefers-reduced-motion`
 - Friendly error states with retry, and graceful behavior if an optional migration has not been applied yet
+- Installable as a PWA with an offline fallback
 - Passes `tsc --noEmit` and `next build`
 
 ## Hackathon submission checklist

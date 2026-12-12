@@ -8,6 +8,7 @@ import Shelf from "@/components/Shelf";
 import Routine from "@/components/Routine";
 import Insights from "@/components/Insights";
 import Shop from "@/components/Shop";
+import { InstallBanner } from "@/components/InstallGuide";
 
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: "today", label: "Today", icon: "today" }, { id: "shelf", label: "Shelf", icon: "shelf" },
@@ -38,6 +39,8 @@ function Dashboard() {
       </header>
       {!demo && g.email && <p className="mt-1 truncate text-xs text-clay">Signed in as {g.email}</p>}
 
+      <InstallBanner />
+
       {demo && (
         <div className="rise mt-4 flex items-start gap-3 rounded-2xl bg-sage/25 p-3 text-sm">
           <Icon name="spark" className="mt-0.5 h-4 w-4 shrink-0 text-sage-deep" />
@@ -59,7 +62,7 @@ function Dashboard() {
         {tab === "shop" && <Shop g={g} />}
       </div>
 
-      <nav aria-label="Sections" className="fixed inset-x-0 bottom-3 z-30 mx-auto w-full max-w-md px-4">
+      <nav aria-label="Sections" className="fixed inset-x-0 bottom-3 z-30 mx-auto w-full max-w-md px-4" style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
         <ul className="grid grid-cols-5 rounded-full border border-white/70 bg-white/85 p-1.5 shadow-[0_10px_40px_-10px_rgba(138,90,79,.45)] backdrop-blur-md">
           {TABS.map((t) => (
             <li key={t.id}>

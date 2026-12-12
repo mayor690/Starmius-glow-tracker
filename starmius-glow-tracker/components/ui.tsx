@@ -29,6 +29,10 @@ const PATHS = {
   truck: "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z",
   wallet: "M4 7h15a1 1 0 011 1v10a1 1 0 01-1 1H5a2 2 0 01-2-2V6a2 2 0 012-2h12M16 13h.01",
   chat: "M4 5h16v11H9l-5 4V5z",
+  share: "M12 15V3M8 7l4-4 4 4M5 11v8a2 2 0 002 2h10a2 2 0 002-2v-8",
+  addSquare: "M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zM12 8v8M8 12h8",
+  dots: "M12 5h.01M12 12h.01M12 19h.01",
+  phone: "M8 2h8a2 2 0 012 2v16a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2zM11 18h2",
   leaf: "M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19c3-4 6-7 9-9",
 } as const;
 export type IconName = keyof typeof PATHS;

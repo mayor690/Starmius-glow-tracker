@@ -5,6 +5,7 @@ import { backend } from "@/lib/backend";
 import { enterDemo, isDemo } from "@/lib/demo";
 import { Icon, type IconName } from "@/components/ui";
 import { StoreCard } from "@/components/Shop";
+import { InstallLink } from "@/components/InstallGuide";
 
 const FEATURES: { icon: IconName; title: string; body: string }[] = [
   { icon: "list", title: "Routines that stick", body: "Build morning and evening steps from your own shelf and tick them off in one tap." },
@@ -57,6 +58,7 @@ export default function AuthPage() {
       <div className="rise mt-7 space-y-3" style={{ "--i": 3 } as React.CSSProperties}>
         <button className="btn w-full" onClick={() => { enterDemo(); router.push("/dashboard"); }}><Icon name="spark" className="h-4 w-4" />Try the demo, no account needed</button>
         <p className="text-center text-xs text-clay">Explore with sample data that stays in your browser.</p>
+        <div className="text-center"><InstallLink /></div>
       </div>
 
       <form onSubmit={submit} className="card rise mt-8 space-y-3" style={{ "--i": 4 } as React.CSSProperties}>
